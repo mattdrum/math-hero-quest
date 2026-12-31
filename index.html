@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1a2744">
+  <title>Math Hero</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a2744'/><rect x='8' y='14' width='16' height='12' rx='2' fill='%23e85d4c'/><rect x='10' y='8' width='12' height='8' rx='3' fill='%23f4d7a8'/><rect x='13' y='11' width='2' height='2' fill='%231a2744'/><rect x='18' y='11' width='2' height='2' fill='%231a2744'/><rect x='6' y='16' width='4' height='8' fill='%23c4453a'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <noscript>Open this link in Chrome with JavaScript enabled to play Math Hero.</noscript>
+  <div id="wrap">
+    <canvas id="game" width="960" height="540"></canvas>
+    <main id="home">
+      <nav aria-label="Main menu">
+        <p id="boot" role="status">Loading Math Hero…</p>
+        <canvas id="logo" width="800" height="470" role="img" aria-label="Math Hero"></canvas>
+        <button id="start" class="gold"><span>▶</span> <b>Play Adventure</b></button>
+        <div id="destination"></div>
+        <div class="links">
+          <button>Map</button><button id="shop">Shop</button><button id="train">Practice</button><button>Stats</button><button>Settings</button>
+        </div>
+        <button id="how">How to play</button>
+      </nav>
+      <dialog aria-labelledby="heading"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
+    </main>
+    <section id="tower" aria-label="Sky Tower" hidden>
+      <canvas aria-hidden="true"></canvas>
+      <div id="instruments">
+        <div id="tower-status" class="sr" aria-live="polite"></div>
+        <button id="tower-pause" aria-label="Pause climb"></button>
+        <button class="device"></button><button class="device"></button>
+        <div id="action-controls" hidden>
+          <button id="start-run">Start</button>
+          <button id="rush">Dash</button>
+          <button id="leap">Jump</button>
+        </div>
+        <div id="lift-controls" hidden>
+          <button id="walk-left" aria-label="Walk to the lift on the left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3 6 12l11 9Z"/></svg></button>
+          <button id="walk-right" aria-label="Walk to the lift on the right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 11 9L7 21Z"/></svg></button>
+          <button id="flip-weight" hidden>Switch on</button>
+          <button id="pull-switch"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 22h18v4H5zM11 22l7-15 3 2-7 14z"/><circle fill="#e95434" stroke="currentColor" stroke-width="2" cx="20" cy="7" r="5"/></svg>Pull switch</button>
+        </div>
+      </div>
+      <div id="climb-menu" hidden>
+        <article>
+          <h2></h2><p></p>
+          <button id="tower-go"></button>
+          <button id="tower-mute"></button>
+          <button id="tower-exit"></button>
+        </article>
+      </div>
+    </section>
+    <div id="touch">
+      <div class="pad">
+          <button type="button" data-btn="left" class="tbtn" aria-label="Move left">◀</button>
+          <button type="button" data-btn="right" class="tbtn" aria-label="Move right">▶</button>
+          <button type="button" data-btn="down" class="tbtn down" aria-label="Drop or ground pound">▼</button>
+      </div>
+      <div class="acts">
+        <button type="button" data-btn="dash" class="tbtn dash">DASH</button>
+        <button type="button" data-btn="jump" class="tbtn jump">JUMP</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/boot.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/math.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/frames.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/cavern.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/trails.js"></script>
+  <script src="js/switchbridge.js"></script>
+  <script src="js/checkpoints.js"></script>
+  <script src="js/adventure.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/machines.js"></script>
+  <script src="js/mine.js"></script>
+  <script src="js/action.js"></script>
+  <script src="js/tower.js"></script>
+  <script src="js/shaft.js"></script>
+  <script src="js/phone.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
+

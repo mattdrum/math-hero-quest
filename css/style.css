@@ -1,0 +1,221 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #10182c;
+  color: #fff;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #15203a;
+}
+#touch {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+#touch.show { display: block; }
+#touch .pad, #touch .acts {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 10px;
+  pointer-events: none;
+}
+#touch .pad { left: max(12px, env(safe-area-inset-left)); }
+#touch .acts { right: max(12px, env(safe-area-inset-right)); }
+.tbtn {
+  pointer-events: auto;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 18px;
+  background: rgba(16, 24, 44, 0.62);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.28) inset, 0 8px 18px rgba(0,0,0,0.25);
+  touch-action: none;
+}
+.tbtn.jump {
+  width: 92px;
+  height: 72px;
+  background: rgba(232, 93, 76, 0.78);
+  font-size: 16px;
+}
+.tbtn.down { width: 56px; height: 56px; align-self: flex-end; }
+.tbtn.down.use {font-size:clamp(10px,2vmin,13px);padding:0}
+.tbtn:active, .tbtn.held { filter: brightness(1.2); transform: scale(0.96); }
+@media (max-width: 700px) {
+  .tbtn { width: 56px; height: 56px; }
+  .tbtn.jump { width: 80px; height: 64px; }
+}
+
+#home {
+  position:absolute; inset:0; background:#28acfe url(../meadow.webp) center/100% 100% no-repeat;
+  --unit:min(1vw,1.78vh); --ink:#151e47;
+}
+#home nav {
+  position:absolute; top:50%; left:24%; transform:translate(-50%,-50%);
+  width:calc(34 * var(--unit)); font-size:calc(2 * var(--unit));
+  display:flex; flex-direction:column; align-items:center; gap:.65em;
+}
+#logo {width:108%; transform:rotate(-4deg); margin-bottom:.24em}
+#home button, #home select {
+  cursor:pointer; color:var(--ink); font:bold 1em "Trebuchet MS",sans-serif;
+  background:linear-gradient(white 50%,#d5edff); border:.14em solid var(--ink);
+  box-shadow:0 .16em var(--ink),inset 0 -.16em #91b9e4;
+  border-radius:.5em; padding:.38em .65em .48em;
+}
+#home button:hover,#home button:focus-visible {filter:brightness(1.08); transform:translateY(-.09em);outline:.12em solid white}
+#home button:active {transform:translateY(.13em)}
+#home button:disabled {cursor:default;transform:none;filter:none;outline:none}
+#home .gold {background:linear-gradient(#fff598 5%,#ffdc41 48%,#ffc11a 50%);box-shadow:0 .15em var(--ink), inset 0 -.17em #f08a16}
+#home #start,#home #train {width:88%; text-transform:uppercase;letter-spacing:.04em;font-weight:900}
+#home #start {font-size:1.28em;padding:.26em .4em .36em}
+#start span {font-size:.8em;margin-right:.3em}
+#home #train {font-size:.86em}
+.links {display:grid; grid-template-columns:repeat(4,1fr);width:100%;gap:.48em;margin-top:.18em}
+#home .links button {font-size:.62em;padding:.5em .1em .6em; background:linear-gradient(#385399,#203469);color:white;box-shadow:0 .21em var(--ink), inset 0 .16em #627fc2;border-width:.2em;border-radius:.7em}
+.links svg {display:block;width:2.1em;height:2.1em;margin:0 auto .27em}
+#home #how {font-size:.66em; color:white; background:#14234ad9;border:0;box-shadow:none;border-radius:2em;padding:.36em 1em}
+dialog {margin:auto; width:min(92vw,32em);max-height:94dvh;padding:2em 1.35em 1.5em;background:#17284e;color:white;border:3px solid #ffe376;border-radius:1.4em; font-size:clamp(16px,2.4vmin,23px);text-align:center;touch-action:pan-y}
+dialog::backdrop {background:#08123799;backdrop-filter:blur(5px)}
+#home #close {position:absolute;right:.6em;top:.4em;background:none;border:none;color:white;box-shadow:none;font-size:1.45em;padding:.1em .25em}
+dialog h2 {color:#ffe275;font-size:1.45em;margin:0 .7em .7em}
+dialog p,dialog select {margin:.85em 0;line-height:1.45}
+dialog select {max-width:100%}
+dialog strong {display:block;font-size:1.5em;margin:1em 0}
+.answers {display:flex;justify-content:center;gap:.55em;flex-wrap:wrap}
+#home .answers button {min-width:3.5em;font-size:1.23em}
+#home .answers .good {background:#87ffc6;box-shadow:none}
+#home .answers .miss {background:#ffadb5;text-decoration:line-through;box-shadow:none}
+#home [hidden] {display:none}
+@media(max-aspect-ratio: 6/5) {
+  #home {background-size:auto 100%;background-position:35% center}
+  #home nav {left:31%;font-size:min(3.25vw,3.5vh);width:min(55vw,60vh)}
+}
+@media(max-aspect-ratio: 4/5) {
+  #home {background-size:auto 49%;background-position:88% top;background-color:#209cee}
+  #home nav {top:auto;bottom:2%;left:50%;transform:translateX(-50%);width:min(84vw,45vh);font-size:min(5vw,2.65vh)}
+  #logo {width:90%;margin:0}
+}
+
+.tbtn.dash {background:#2172aa;font-size:14px}
+#touch .acts {align-items:end}
+#touch .tbtn {width:clamp(41px,12vw,58px);height:clamp(40px,11vh,54px);border-radius:12px}
+#touch .jump {width:clamp(60px,16vw,80px)}
+#touch .pad,#touch .acts {gap:5px;bottom:max(5px,env(safe-area-inset-bottom))}
+#touch .pad {left:6px}
+#touch .acts {right:6px}
+
+#boot {background:#13265a;color:white;padding:10px;font-size:16px;border-radius:10px}
+@media(orientation:landscape) and (max-height:480px) {
+  #home nav {font-size:clamp(12px,3.6vh,17px);gap:.45em;width:min(39vw,70vh)}
+  #logo {width: min(88%,51vh)}
+  #home .links button {font-size:max(.62em,10px)}
+  #home #how {font-size:max(.75em,11px)}
+}
+@media(orientation:portrait) and (max-width:650px) {
+  #home #how,#home .links button {font-size:max(.66em,12px)}
+}
+@media (max-height:500px) { dialog {padding:.7em 1em} dialog strong,dialog p,dialog select {margin:.45em 0} }
+@media (scripting:none){#wrap {display:none}}
+@media (pointer:coarse){#touch .pad {left:max(6px,env(safe-area-inset-left))} #touch .acts {right:max(6px,env(safe-area-inset-right))}}
+
+#home #sound{position:absolute;right:2%;top:4%;font-size:clamp(12px,calc(1.65 * var(--unit)),21px);min-height:34px}
+
+#home #wardrobe{position:absolute;right:2%;bottom:4%;font-size:clamp(12px,calc(1.9 * var(--unit)),22px);color:#fff4be;background:linear-gradient(#614abb,#302362);box-shadow:0 .15em var(--ink),inset 0 .13em #9187f9;min-height:38px;max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-aspect-ratio:1/1){#home #wardrobe{bottom:auto;top:4%;left:2%;right:auto}}
+#studio{display:grid;grid-template-columns:42% 55%;gap:3%;align-items:center;margin:.5em 0;background:radial-gradient(circle at 21% 50%,#418ba4,#203764 43%,#132042 74%);padding:.6em;border-radius:1em}
+#studio canvas{width:100%}
+#details{display:grid;gap:.36em;min-width:0;overflow-wrap:anywhere}
+#details strong{margin:0;color:#83ffdf}
+#details input,#home #details select{width:100%;min-width:0;font:bold 1em Trebuchet MS,sans-serif;border-radius:.4em;border:0;margin:0;padding:.36em}
+#actions,#roster{display:flex;gap:.55em;flex-wrap:wrap;justify-content:center}
+#home #roster button{font-size:.86em}
+@media(max-height:450px){#content:has(#studio) h2{font-size:1.14em;margin-bottom:.3em}#studio canvas{max-height:145px;object-fit:contain}}
+/* Main menu, touch controls and the tower's adaptive play surface. */
+#home .links button {font-size:max(.67em,11px)}
+#home .links button {transition:filter .13s,transform .13s}
+#home .guide {text-align:left;margin:0 auto 1em}
+.guide b {color:#ffdb78}
+.guide details {border-top:1px solid #506595}
+.guide summary {padding:.78em .25em;color:#91f5e4;cursor:pointer;font-weight:800}
+.guide details p {margin:.05em .3em .8em;color:#e2edff}
+#home dialog:has(.guide) {padding:0 1.05em 1.3em}
+#home dialog:has(.guide) h2 {position:sticky;top:0;background:#17284e;padding:.65em 1.6em .45em;margin:0;z-index:1}
+#home dialog:has(.guide) #close {position:sticky;float:right;z-index:2;top:.3em;right:0;margin-right:-.45em}
+#home .guide ~ button {font-size:.86em;margin:.35em}
+#touch .tbtn {height:clamp(46px,11vh,54px);border:1.5px solid #7088c2;color:#f7faff;background:linear-gradient(#314985,#1b2b54);box-shadow:inset 0 2px 0 #ffffff2e,inset 0 -4px 0 #0b143b;font-weight:900;-webkit-tap-highlight-color:transparent}
+#touch .tbtn.held {border-color:#fff1a4;filter:brightness(1.33);transform:translateY(2px)}
+#touch .jump {background:linear-gradient(#ff9753,#e44946);border-color:#ffd789;box-shadow:inset 0 2px 0 #ffffff52,inset 0 -4px 0 #9c2d3b;text-shadow:0 1px 2px #842536}
+#touch .dash {background:linear-gradient(#258ec2,#125490);border-color:#7ce5ff}
+#touch .use {font-size:14px;color:#102c44;background:#79ffdb;border-color:#fff8bd;box-shadow:inset 0 -4px 0 #249991}
+#touch .pad,#touch .acts {gap:6px}
+@media(orientation:portrait){#touch .pad,#touch .acts{bottom:max(7dvh,env(safe-area-inset-bottom))}#touch .tbtn{height:65px}}
+@media(orientation:landscape) and (max-height:380px){#home nav{gap:.38em}#logo{width:46vh}}
+#tower {position:absolute;inset:0;overflow:hidden;background:#0e1836;touch-action:none}
+#tower canvas,#instruments {position:absolute;inset:0;width:100%;height:100%}
+#instruments>button {position:absolute;cursor:pointer;background:none;border:0;border-radius:12px;-webkit-tap-highlight-color:transparent}
+#instruments button:focus-visible,#climb-menu button:focus-visible {outline:3px solid white;outline-offset:2px}
+#instruments>button:hover:not(:disabled){background:#fffedd18}
+#instruments button:disabled {cursor:default}
+#climb-menu button,#lift-controls button {font:900 1em "Trebuchet MS",sans-serif;color:white;background:linear-gradient(#4765a4,#2b4378);box-shadow:inset 0 .1em #ffffff42,inset 0 -.18em #0d204d;border:none;border-radius:.38em;cursor:pointer;touch-action:manipulation}
+#lift-controls:not([hidden]) {position:absolute;display:flex;gap:.45em}
+#lift-controls button {touch-action:none;display:flex;justify-content:center;align-items:center;width:20%;border:.09em solid #adcaef;border-radius:.71em;-webkit-tap-highlight-color:transparent}
+#lift-controls button svg {height:55%;fill:currentColor;pointer-events:none}
+#lift-controls button:active:not(:disabled),#climb-menu button:active {transform:translateY(.1em);filter:brightness(1.25)}
+#lift-controls #pull-switch,#climb-menu #tower-go {background:linear-gradient(#ffe982,#ffb52b);color:#251934;box-shadow:inset 0 .1em #fff6bc,inset 0 -.18em #db702c}
+#lift-controls #pull-switch {border-color:#fff3bc;width:48%;margin-left:auto;gap:.25em;white-space:nowrap}
+#lift-controls button:disabled {opacity:.52;cursor:default}
+#climb-menu:not([hidden]) {display:grid;position:absolute;inset:0;place-items:center;background:#091435b5;backdrop-filter:blur(5px);padding:10px}
+#climb-menu article {width:min(93vw,410px);text-align:center;background:linear-gradient(#263f75,#131f42);padding:1em;border-radius:20px;box-shadow:0 7px #0d1233;border:3px solid #ffdc63;font-size:clamp(14px,4.5vmin,19px)}
+#climb-menu h2 {color:#ffdb61}
+#climb-menu p {margin:.7em 0;line-height:1.35;white-space:pre-line}
+#climb-menu button {font-size:.91em;min-height:2.75em;padding:.65em .85em;margin:.23em}
+#climb-menu #tower-go {width:94%}
+@media(max-height:365px){
+  #climb-menu:not([hidden]){overflow-y:auto;align-items:safe center}
+  #climb-menu article{padding:.6em;font-size:14px}
+  #climb-menu p{margin:.4em 0}
+}
+.sr {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#home #start{width:100%}
+#home .links{grid-template-columns:repeat(5,1fr);gap:.3em}
+#home .links button,#home .links #train {font-size:max(.62em,10px);width:100%;text-transform:none;letter-spacing:0}
+@media(orientation:portrait){#home .links button,#home .links #train{font-size:clamp(10px,2.85vw,14px)}}
+@media(orientation:landscape) and (max-height:365px){#home nav{width:min(47vw,78vh)}}
+#destination{background:#142452ed;border:1px solid #92cdf2;border-radius:1.3em;padding:.35em 1em;color:#fff8d9;font-size:max(11px,.79em);font-weight:900;box-shadow:0 .18em #101530}
+#lift-controls [hidden]{display:none}
+#lift-controls.balance button{width:17%}
+#lift-controls.balance #flip-weight {background:linear-gradient(#37d4aa,#13848e);width:28%;font-size:.86em;border-color:#94ffe2;box-shadow:inset 0 -.2em #126173}
+#lift-controls.balance #pull-switch {width:31%;font-size:.84em;gap:0}
+#lift-controls.balance #pull-switch svg{display:none}
+#lift-controls.balance{gap:.3em}
+#lift-controls button[aria-disabled="true"]{opacity:.55}
+#action-controls:not([hidden]) {position:absolute;display:flex;gap:.75em}
+#action-controls button:not([hidden]) {flex:1;touch-action:none;cursor:pointer;font:900 1em "Trebuchet MS",sans-serif;color:#132145;border:.1em solid #e7fffd;border-radius:.75em;background:linear-gradient(#a2ffdf,#3bdfed);box-shadow:inset 0 -.2em #229bbf,0 .17em #111532;-webkit-tap-highlight-color:transparent}
+#action-controls #start-run,#action-controls #rush {background:linear-gradient(#fff4a7,#ffbd34);border-color:#fff7c6;box-shadow:inset 0 -.2em #e77824,0 .17em #111532}
+#action-controls button:active:not(:disabled){transform:translateY(.12em)}
+#action-controls button:disabled {opacity:.56}
+#touch .dash.charging {opacity:.48;filter:grayscale(.72)}
+#climb-menu article{max-height:93dvh;overflow-y:auto}
+@media(max-height:365px){#climb-menu article{padding:.64em}#climb-menu p{margin:.4em 0}}
