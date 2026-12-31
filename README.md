@@ -2,6 +2,8 @@
 
 [Play in your browser](https://mattdrum.github.io/math-hero-quest/)
 
+[Android APK](https://github.com/mattdrum/math-hero-quest/releases/download/v1.0.0/Math-Hero-Quest-1.0.0.apk) · [Windows x64 installer](https://github.com/mattdrum/math-hero-quest/releases/download/v1.0.0/Math-Hero-Quest-1.0.0-Windows-x64.msi) · [Release notes and checksums](https://github.com/mattdrum/math-hero-quest/releases/latest)
+
 Jump through five worlds, solve puzzles and battle bosses in a math platformer for touchscreens and keyboards. Stomp the enemy carrying the correct answer to clear its whole group. Consecutive first-try answers build a streak.
 
 In Crystal Caves, walk up to the switches and turn on weights that add up to the target. Step onto the gold lift and press **Ride**. If the counterweight is wrong, the lift slips and you lose a heart when it hits the ground.
@@ -17,6 +19,15 @@ In Crystal Caves, walk up to the switches and turn on weights that add up to the
 | Pause | Escape or P | Pause button |
 
 Progress is saved locally in your browser. A new device or a different website starts with its own save.
+
+## Installed game
+
+The installed versions bundle the same game for offline play. Each keeps a separate local save. Browser progress does not transfer to the installed game.
+
+- **Android** requires Android 8 or newer with an up-to-date Android System WebView. The signed APK supports portrait and landscape. The Back button pauses gameplay.
+- **Windows** targets 64-bit Windows 10 and 11 with .NET Framework 4.8 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The MSI installs for the current user and creates a Start menu shortcut. Press F11 for full screen. This release is unsigned, so Windows may show an unknown-publisher warning.
+
+See [native build instructions](native/README.md) to compile the launchers and installers.
 
 ## Run locally
 

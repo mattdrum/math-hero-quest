@@ -3,3 +3,14 @@ Play Math Hero.html
 *.zip
 .DS_Store
 Thumbs.db
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.apk
+*.msi
+*.idsig
+*.wixpdb
+*.wixobj
+*.key
+.env

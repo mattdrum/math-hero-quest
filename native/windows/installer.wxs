@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Name="Math Hero Quest" Version="1.0.0" Manufacturer="mattdrum" Language="1033"
+           Id="*" UpgradeCode="046F22F4-C12F-45E6-9B6C-903B9E56E742">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Platform="x64"/>
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Math Hero Quest is already installed."/>
+    <MediaTemplate EmbedCab="yes"/>
+    <Icon Id="GameIcon.ico" SourceFile="$(var.Source)\hero.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="GameIcon.ico"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/mattdrum/math-hero-quest"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+          <Directory Id="INSTALLDIR" Name="Math Hero Quest">
+            <Component Id="App" Guid="997E35C9-2201-4B4B-ABAB-9B8B1B87437A" Win64="yes">
+              <File Id="Launcher" Name="MathHero.exe" Source="$(var.Payload)\MathHero.exe"/>
+              <File Source="$(var.Payload)\Microsoft.Web.WebView2.Core.dll"/>
+              <File Source="$(var.Payload)\Microsoft.Web.WebView2.WinForms.dll"/>
+              <File Source="$(var.Payload)\WebView2Loader.dll"/>
+              <File Source="$(var.Payload)\LICENSE.txt"/>
+              <File Source="$(var.Payload)\WebView2-License.txt"/>
+              <File Source="$(var.Payload)\WebView2-Notice.txt"/>
+              <RegistryValue Root="HKCU" Key="Software\Math Hero Quest" Name="Version" Type="string" Value="[ProductVersion]" KeyPath="yes"/>
+              <Shortcut Id="MenuShortcut" Directory="ProgramMenuFolder" Name="Math Hero Quest"
+                        Target="[#Launcher]" WorkingDirectory="INSTALLDIR" Icon="GameIcon.ico"/>
+              <RemoveFolder Directory="INSTALLDIR" Id="RemoveApp" On="uninstall"/>
+            </Component>
+            <Directory Id="GameDir" Name="game">
+              <Component Id="Game" Guid="6DA9CC46-B125-4266-BA6E-AE91ED5E03F0" Win64="yes">
+                <File Source="$(var.Payload)\game\index.html"/>
+                <RegistryValue Root="HKCU" Key="Software\Math Hero Quest" Name="Content" Type="string" Value="[ProductVersion]" KeyPath="yes"/>
+                <RemoveFolder Directory="GameDir" Id="RemoveContent" On="uninstall"/>
+              </Component>
+            </Directory>
+          </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder"/>
+    </Directory>
+    <Feature Id="Main" Title="Math Hero Quest" Level="1">
+      <ComponentRef Id="App"/>
+      <ComponentRef Id="Game"/>
+    </Feature>
+    <UIRef Id="WixUI_Minimal"/>
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.Payload)\license.rtf"/>
+  </Product>
+</Wix>
